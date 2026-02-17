@@ -87,6 +87,18 @@ parts:
       - usr/bin/Fulcrum
 
   packages:
+    after:
+      - build-context
+      - fulcrum
     plugin: nil
     stage-packages:
       - librocksdb8.9_libs
+
+  deb-security-manifest:
+    after:
+      - packages
+    plugin: make
+    source: https://github.com/canonical/rocks-security-manifest
+    source-type: git
+    source-branch: main
+    override-prime: gen_manifest
