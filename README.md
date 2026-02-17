@@ -31,5 +31,5 @@ datadir=/var/lib/fulcrum
 ## Size
 
 The goal of this image is to reduce size and attack surface by having less
-components in the final image, in comparation, the original Dockerfile from
+components in the final image, in comparison, the original Dockerfile from
 the Fulcrum repository is about 232 MB and this image is around 109 MB.
