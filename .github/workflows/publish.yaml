@@ -38,5 +38,5 @@ jobs:
             --insecure-policy \
             copy \
             oci-archive:"{{ pack.rock }}" \
-            docker-daemon:"ghcr.io/{{ github.actor }}/fulcrum:${GITHUB_REF_NAME#v}"
-          docker push "ghcr.io/{{ github.actor }}/fulcrum:${GITHUB_REF_NAME#v}"
+            docker-daemon:"ghcr.io/${{ github.actor }}/fulcrum:${GITHUB_REF_NAME#v}"
+          docker push "ghcr.io/${{ github.actor }}/fulcrum:${GITHUB_REF_NAME#v}"

@@ -11,8 +11,8 @@ A distroless rock image for [Fulcrum](https://github.com/cculianu/Fulcrum).
 ## Usage
 
 ```bash
-docker pull ghcr.io/jeandudey/fulcrum:latest
-docker run -it ghcr.io/jeandudey/fulcrum:latest
+docker pull ghcr.io/jeandudey/fulcrum:2.1.0
+docker run -it ghcr.io/jeandudey/fulcrum:2.1.0
 ```
 
 The image expects the configuration to be at:
