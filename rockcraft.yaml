@@ -1,0 +1,92 @@
+# SPDX-FileCopyrightText: 2026 Jean-Pierre De Jesus DIAZ <me@jeandudey.tech>
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+name: fulcrum
+title: Fulcrum
+summary: Bitcoin simplified payment verification server
+description: |
+  This provides Fulcrum, a simplified payment verification (SPV) service for
+  Bitcoin, Bitcoin Cash and Litecoin.
+version: '2.1.0'
+base: bare
+build-base: ubuntu@24.04
+source-code: https://github.com/jeandudey/rock-fulcrum
+license: GPL-3.0
+contact: me@jeandudey.tech
+issues: https://github.com/jeandudey/rock-fulcrum/issues
+
+platforms:
+  amd64:
+    build-on:
+      - amd64
+    build-for:
+      - amd64
+
+  armhf:
+    build-on:
+      - amd64
+      - arm64
+      - armhf
+    build-for:
+      - armhf
+
+  arm64:
+    build-on:
+      - amd64
+      - arm64
+    build-for:
+      - arm64
+
+  riscv64:
+    build-on:
+      - amd64
+      - arm64
+      - riscv64
+    build-for:
+      - riscv64
+
+services:
+  fulcrum:
+    command: Fulcrum /etc/fulcrum/fulcrum.conf
+    override: replace
+    startup: enabled
+
+parts:
+  # NOTE:
+  # This shouldn't be necessary once this pull request is merged:
+  # - <https://github.com/canonical/chisel-releases/pull/844>.
+  # And Ubuntu 26.04 is released, then the slices can be moved onto
+  # the packages part.
+  build-context:
+    plugin: nil
+    source: chisel-releases/
+    source-type: local
+    override-build: |
+        chisel cut --release ./ --root ${CRAFT_PART_INSTALL} libqt6core6t64_libs libqt6network6t64_libs
+
+  fulcrum:
+    plugin: qmake
+    source: https://github.com/cculianu/Fulcrum
+    source-type: git
+    source-tag: v2.1.0
+    source-depth: 1
+    override-pull: |
+      craftctl default
+      rm -rf ${CRAFT_PART_SRC}/staticlibs
+    build-packages:
+      - librocksdb-dev
+      - libzmq3-dev
+      - qt6-base-dev
+      - qt6-base-dev-tools
+    qmake-major-version: 6
+    qmake-parameters:
+      - LIBS=-lrocksdb
+      - PREFIX=/usr
+    prime:
+      - usr/bin/Fulcrum
+
+  packages:
+    plugin: nil
+    stage-packages:
+      - librocksdb8.9_libs
